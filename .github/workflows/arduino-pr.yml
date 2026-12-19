@@ -1,0 +1,36 @@
+name: Arduino firmware
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arduino-firmware-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile WRO firmware (UNO R4 WiFi)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
+        with:
+          version: "1.6.0"
+
+      - name: Install board and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:renesas_uno@1.6.0
+          arduino-cli lib update-index
+          arduino-cli lib install --no-deps Arduino_SpiNINA@0.0.2 ArduinoBLE@2.1.1 PubSubClient@2.8.0 MatrixMiniR4@1.2.6
+
+      - name: Compile robot program
+        run: arduino-cli compile --fqbn arduino:renesas_uno:unor4wifi firmware/main
