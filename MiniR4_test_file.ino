@@ -21,4 +21,14 @@ void setup() {
 
   MiniR4.M1.setPower(0);
   MiniR4.M2.setPower(0);
+
+  delay(500);
+
+  MiniR4.M1.setPower(-50);
+  MiniR4.M2.setPower(50);
+
+  delay(500);  // Fél másodperc
+
+  MiniR4.M1.setPower(0);
+  MiniR4.M2.setPower(0);
 }
