@@ -22,6 +22,3 @@ void setup() {
   MiniR4.M1.setPower(0);
   MiniR4.M2.setPower(0);
 }
-
-void loop() {
-}
